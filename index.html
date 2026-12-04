@@ -1339,10 +1339,12 @@ function cuantilSin(datos, p){
   return s[e - 1] + d * (s[e] - s[e - 1]);
 }
 
-/* Minutos diarios de videojuego (tabla agrupada de C1 y C2): 6 clases, una sola moda, sesgo claro */
+/* Minutos diarios de videojuego (tabla agrupada de C1 y C2): 6 clases, una sola moda, sesgo claro,
+   y media, mediana y moda con resultado cerrado (exacto, a lo más 2 decimales) */
 function genAgrupada(sem){
   const R = rngDe(sem, 'agrupada');
-  for (let t = 0; t < 50000; t++){
+  const cerrado = x => Math.abs(x * 100 - Math.round(x * 100)) < 1e-7;
+  for (let t = 0; t < 400000; t++){
     const A = R.pick([10, 20]), L0 = A === 20 ? 0 : R.pick([0, 10, 20]);
     const edges = Array.from({ length:7 }, (_, i) => L0 + i * A);
     const pos = R.rnd() < 0.5, m = pos ? R.ri(1, 2) : R.ri(3, 4);
@@ -1356,6 +1358,7 @@ function genAgrupada(sem){
     const im = F.findIndex(v => v > n / 2), Fp = im > 0 ? F[im - 1] : 0, me = edges[im] + (n / 2 - Fp) / f[im] * A;
     const d1 = f[m] - f[m - 1], d2 = f[m] - f[m + 1], mo = edges[m] + d1 / (d1 + d2) * A;
     if (!(pos ? (mo + 0.5 <= me && me + 0.5 <= media) : (media + 0.5 <= me && me + 0.5 <= mo))) continue;
+    if (!cerrado(media) || !cerrado(me) || !cerrado(mo)) continue;   // sin decimales infinitos
     const filas = R.mezcla([0, 1, 2, 3, 4, 5]), rF = filas.find(i => i >= 1 && i <= 4), resto = filas.filter(i => i !== rF);
     return { A, L0, edges, f, n, F, xm, xf, sxf, media, sesgo:pos ? 'pos' : 'neg',
       me:{ val:me, i:im, Fp, f:f[im] }, mo:{ val:mo, i:m, d1, d2 }, blancos:{ marca:resto[0], F:rF, xf:resto[1] } };
@@ -1440,10 +1443,10 @@ function itemsMedidasAgr(D){
     { texto:'Sesgo negativo (cola larga a la izquierda), porque x̄ &lt; x̃ &lt; x̂.', correcta:true, feedback:'Correcto: unos pocos estudiantes juegan muy poco tiempo y jalan a la media hacia la izquierda.' },
     { texto:'Sesgo positivo (cola larga a la derecha), porque x̄ &lt; x̃ &lt; x̂.', feedback:'Cuando la media es la menor de las tres, la cola larga está a la izquierda: sesgo negativo.' }];
   return [
-    { tipo:'num', ans:g.media, tol:0.01, unidad:'min', texto:'Calcula la <b>media</b>: x̄ = Σ<i>x<sub>i</sub>f<sub>i</sub></i> ÷ <i>n</i>.', pista:'Divide la suma de la última columna entre el total de estudiantes.', explica:`x̄ = ${g.sxf} ÷ ${g.n} = ${f2(g.media)} min.` },
-    { tipo:'num', ans:g.me.val, tol:0.01, unidad:'min', texto:`Para la mediana, el lugar es <i>n</i>/2 = ${h} y la primera clase con <i>F<sub>i</sub></i> ≥ ${h} es ${clase(L, g.me.i)}. Calcula x̃ = <i>L<sub>i</sub></i> + (<i>n</i>/2 − <i>F</i><sub><i>i</i>−1</sub>) ÷ <i>f<sub>i</sub></i> · <i>A</i>.`,
+    { tipo:'num', ans:g.media, tol:0.01, unidad:'min', errores:[[g.sxf / 6, 'Dividiste entre el número de clases (6); hay que dividir entre n, el total de estudiantes.'], [sum(g.xm) / 6, 'Promediaste las marcas de clase sin tomar en cuenta las frecuencias.']], texto:'Calcula la <b>media</b>: x̄ = Σ<i>x<sub>i</sub>f<sub>i</sub></i> ÷ <i>n</i>.', pista:'Divide la suma de la última columna entre el total de estudiantes.', explica:`x̄ = ${g.sxf} ÷ ${g.n} = ${f2(g.media)} min.` },
+    { tipo:'num', ans:g.me.val, tol:0.01, unidad:'min', errores:[[L[g.me.i] + (g.n / 2 - g.F[g.me.i]) / g.me.f * A, 'Usaste la frecuencia acumulada de la propia clase (Fᵢ); en la fórmula va la de la clase anterior (Fᵢ₋₁).'], [g.xm[g.me.i], 'Diste la marca de clase; la mediana se interpola dentro de la clase con la fórmula.']], texto:`Para la mediana, el lugar es <i>n</i>/2 = ${h} y la primera clase con <i>F<sub>i</sub></i> ≥ ${h} es ${clase(L, g.me.i)}. Calcula x̃ = <i>L<sub>i</sub></i> + (<i>n</i>/2 − <i>F</i><sub><i>i</i>−1</sub>) ÷ <i>f<sub>i</sub></i> · <i>A</i>.`,
       pista:`L = ${L[g.me.i]}, F de la clase anterior = ${g.me.Fp}, f = ${g.me.f}, A = ${A}.`, explica:`Lugar = ${g.n} ÷ 2 = ${h}; x̃ = ${L[g.me.i]} + (${h} − ${g.me.Fp}) ÷ ${g.me.f} · ${A} = ${f2(g.me.val)} min.` },
-    { tipo:'num', ans:g.mo.val, tol:0.01, unidad:'min', texto:`La clase modal es ${clase(L, cmo)}. Calcula x̂ = <i>L<sub>i</sub></i> + Δ<sub>1</sub> ÷ (Δ<sub>1</sub> + Δ<sub>2</sub>) · <i>A</i>, con Δ<sub>1</sub> = <i>f<sub>i</sub></i> − <i>f</i><sub><i>i</i>−1</sub> y Δ<sub>2</sub> = <i>f<sub>i</sub></i> − <i>f</i><sub><i>i</i>+1</sub>.`,
+    { tipo:'num', ans:g.mo.val, tol:0.01, unidad:'min', errores:[[L[cmo] + g.mo.d1 / g.mo.d2 * A, 'Dividiste Δ₁ entre Δ₂; el denominador es la suma Δ₁ + Δ₂.'], [L[cmo] + g.mo.d2 / (g.mo.d1 + g.mo.d2) * A, 'Intercambiaste Δ₁ y Δ₂: en el numerador va Δ₁ = fᵢ − fᵢ₋₁ (la clase anterior).'], [g.xm[cmo], 'Diste la marca de la clase modal; la moda se interpola con Δ₁ y Δ₂.']], texto:`La clase modal es ${clase(L, cmo)}. Calcula x̂ = <i>L<sub>i</sub></i> + Δ<sub>1</sub> ÷ (Δ<sub>1</sub> + Δ<sub>2</sub>) · <i>A</i>, con Δ<sub>1</sub> = <i>f<sub>i</sub></i> − <i>f</i><sub><i>i</i>−1</sub> y Δ<sub>2</sub> = <i>f<sub>i</sub></i> − <i>f</i><sub><i>i</i>+1</sub>.`,
       pista:`Δ₁ = ${g.f[cmo]} − ${g.f[cmo - 1]} y Δ₂ = ${g.f[cmo]} − ${g.f[cmo + 1]}; L = ${L[cmo]} y A = ${A}.`, explica:`Δ₁ = ${g.mo.d1}, Δ₂ = ${g.mo.d2}: x̂ = ${L[cmo]} + ${g.mo.d1} ÷ ${g.mo.d1 + g.mo.d2} · ${A} = ${f2(g.mo.val)} min.` },
     { tipo:'opc', texto:`Con x̂ ≈ ${f2(g.mo.val)}, x̃ ≈ ${f2(g.me.val)} y x̄ ≈ ${f2(g.media)}, ¿qué forma tiene la distribución?`,
       pista:'La media se va hacia el lado de la cola larga.', opciones:ops.concat(comun) }
@@ -1734,6 +1737,13 @@ function parseNum(txt){
   return Number(t);
 }
 const fmtNum = v => (Math.round(v * 1000) / 1000).toString();
+/* Si la respuesta coincide (a 2 decimales) con un error típico del reactivo, devuelve su explicación */
+function errorTipico(it, txt){
+  const v = parseNum(txt);
+  if (v === null || !it.errores) return '';
+  const e = it.errores.find(([x]) => Math.abs(x - it.ans) > 0.011 && Math.abs(v - x) <= 0.011);
+  return e ? e[1] : '';
+}
 /* Registra un intento numérico. Devuelve 'vacio', 'invalido', 'igual', 'ok', 'mal' o 'rev'. */
 function intentarNum(a, i, txt){
   const st = S.log[a.id][i], it = a.items[i];
@@ -1864,10 +1874,11 @@ function renderPasos(a){
           if (r === 'vacio' || r === 'invalido' || r === 'igual'){ fb.className = 'q-feedback feedback-incorrect'; fb.textContent = r === 'igual' ? 'Ese valor ya lo intentaste; revisa tu cálculo y escribe otro.' : 'Escribe un número (usa punto o coma decimal).'; fb.classList.remove('hidden'); return; }
           guardar(); pintarEncabezado();
           inp.classList.remove('mal', 'bien', 'revelada'); void inp.offsetWidth;
-          if (r === 'mal'){ inp.classList.add('mal'); perdido(); fb.className = 'q-feedback feedback-incorrect'; fb.innerHTML = `✗ ${esc(inp.value)} no es correcto. ${it.pista} Te queda un intento.${avisoIntento(st, vI)}`; fb.classList.remove('hidden'); inp.select(); return; }
+          const tipico = errorTipico(it, inp.value);
+          if (r === 'mal'){ inp.classList.add('mal'); perdido(); fb.className = 'q-feedback feedback-incorrect'; fb.innerHTML = `✗ ${esc(inp.value)} no es correcto. ${tipico || it.pista} Te queda un intento.${avisoIntento(st, vI)}`; fb.classList.remove('hidden'); inp.select(); return; }
           inp.disabled = b.disabled = true; if (tb) tb.disabled = true; cerrarTeclado();
           if (r === 'ok'){ inp.classList.add('bien'); listo('ok', '✓ ' + it.explica); }
-          else { inp.classList.add('revelada'); inp.value = fmtNum(it.ans); perdido(); listo('rev', `La respuesta correcta es <b>${fmtNum(it.ans)}</b>. ${it.explica} Continúa con este valor.`); }
+          else { inp.classList.add('revelada'); inp.value = fmtNum(it.ans); perdido(); listo('rev', `${tipico ? tipico + ' ' : ''}La respuesta correcta es <b>${fmtNum(it.ans)}</b>. ${it.explica} Continúa con este valor.`); }
         };
         b.addEventListener('click', comprobar);
         inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); comprobar(); } });

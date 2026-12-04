@@ -10,6 +10,8 @@ Dec 1, 2026 · @Mike Rivers · actualizado el 4 de diciembre de 2026 (versión u
 > - **Más datos para detectar trampa.** El Detalle trae la duración, el número de intento, la semilla y los minutos de cada bloque. El panel docente tiene el apartado «7. Revisar respuestas», que marca los casos que conviene revisar.
 > - **Captura en tabletas reparada.** En iPad la pantalla completa impedía que apareciera el teclado al tocar las casillas de la tabla. Ya no se usa pantalla completa en iPad ni iPhone, y en ningún equipo se pide al tocar una casilla. También hay un teclado numérico en pantalla (botón ⌨) como respaldo.
 >
+> - **Resultados cerrados en las medidas agrupadas.** La media, la mediana y la moda con datos agrupados siempre salen exactas, con 2 decimales como máximo (nada como 46.666…). Si el alumno escribe el resultado de un error típico, el examen le explica ese error: por ejemplo, dividir Δ₁ entre Δ₂ en lugar de entre Δ₁ + Δ₂.
+>
 > Se mantiene lo anterior: valor completo al primer intento y la mitad al segundo; sin penalización por salir de la pantalla. El verificador reconoce los Detalles de todas las versiones (u1c-v1 a u1c-v5).
 
 ## Instructivo para el alumno
@@ -71,9 +73,13 @@ Los contenidos de las seis actividades de opción múltiple vienen del banco de 
 ## Cómo se califica y se ordena
 
 - **Puntaje por intento.** Un reactivo suma su valor completo si se acierta al primer intento, la mitad si se acierta al segundo y nada del tercer intento en adelante. El alumno debe corregir para avanzar, así que siempre ve la respuesta correcta y su explicación. En los cálculos numéricos, la tabla y el ordenamiento hay dos oportunidades: si falla las dos, se muestra el valor correcto y el reactivo vale 0. En los mapas, las clasificaciones y la opción múltiple se puede seguir intentando, pero desde el tercer intento ya no suma. La proporción se cambia en `PUNTAJE_INTENTOS` (ver «Ajustes»).
+- **Errores típicos en los cálculos de datos agrupados.** Si la respuesta del alumno coincide con un error frecuente, la retroalimentación nombra ese error en lugar de dar solo la pista. Los errores reconocidos son:
+  - en la media: dividir entre el número de clases, o promediar las marcas sin las frecuencias;
+  - en la mediana: usar Fᵢ en lugar de Fᵢ₋₁, o dar la marca de clase;
+  - en la moda: dividir Δ₁ entre Δ₂, intercambiar Δ₁ y Δ₂, o dar la marca de la clase modal.
 - **Datos nuevos en cada intento.** Todo se genera a partir de una semilla que se guarda con el intento. Con «Continuar donde me quedé» la semilla se recupera y las preguntas son idénticas.
   - **Casos de opción múltiple:** contextos y números nuevos, como antes.
-  - **Tabla agrupada y medidas agrupadas:** minutos diarios de videojuego, con n entre 40 y 60, amplitud 10 o 20 y 6 clases con una sola moda. El sesgo es positivo o negativo, y la pregunta de forma se ajusta a él. Las cuatro casillas en blanco caen en filas al azar.
+  - **Tabla agrupada y medidas agrupadas:** minutos diarios de videojuego, con n entre 40 y 60, amplitud 10 o 20 y 6 clases con una sola moda. El sesgo es positivo o negativo, y la pregunta de forma se ajusta a él. La media, la mediana y la moda siempre dan un número cerrado (exacto, con 2 decimales como máximo). Las cuatro casillas en blanco caen en filas al azar.
   - **Caso del diagrama de caja:** 20 tiempos de espera, con exactamente un valor atípico superior y cuartiles que requieren interpolación. La escala del diagrama se ajusta a los datos.
   - **Varianza:** 6 noches de sueño, entre 4 y 9 horas, con media entera.
   - **Clasificaciones:** 6 de 12 variables en los niveles de medición (al menos una por nivel), 6 de 12 situaciones en «¿Qué medida conviene?» (dos por medida) y 4 de 8 situaciones en «¿Población o muestra?» (dos por categoría).
@@ -249,7 +255,7 @@ Todo lo configurable está al inicio del bloque «CONFIGURACIÓN DEL PROFESOR» 
 - **Cambiar una clave.** Abra el panel docente, escriba la clave nueva en «6. Cambiar una clave» y copie el código de 16 caracteres. Péguelo entre las comillas de `CLAVE_ACCESO_COD` (alumnos) o `CLAVE_DOCENTE_COD` (profesor) y vuelva a subir `index.html`. Con `CLAVE_ACCESO_COD = ''` el registro no pide clave.
 - **Grupos.** La lista `GRUPOS` se arma con dos ciclos (501 a 520 y 701 a 720); cambie esos límites si cambia de grupos.
 - **Bancos de tarjetas.** Las variables y situaciones de las clasificaciones están en `pool` dentro de cada actividad (a2, b2, e1) y cuántas se eligen, en `elegir`. Las tarjetas distractoras de los mapas son el renglón con `key:'_no'`, y el paso que sobra en el ordenamiento es `distractor`.
-- **Datos de los cálculos.** Se generan en `genAgrupada` (tabla de videojuegos), `genEspera` (diagrama de caja) y `genSueno` (varianza), con las condiciones descritas arriba. Los enunciados, pistas y explicaciones se calculan de los datos: ya no hay cifras escritas a mano.
+- **Datos de los cálculos.** Se generan en `genAgrupada` (tabla de videojuegos), `genEspera` (diagrama de caja) y `genSueno` (varianza), con las condiciones descritas arriba. Los enunciados, pistas y explicaciones se calculan de los datos: ya no hay cifras escritas a mano. Los errores típicos de cada paso están en `errores`, dentro de `itemsMedidasAgr`. La desviación estándar de la varianza es una raíz cuadrada, así que normalmente no es cerrada: se acepta con 2 decimales.
 - **Cambiar los casos aleatorios.** Cada actividad de opción múltiple lista sus generadores en `gen`, por ejemplo `gen:['B4-03', 'B4-04']`. Puede quitar o reordenar claves, pero el Detalle de los intentos anteriores ya no coincidirá. Cambie entonces `EXAMEN` (por ejemplo, a `u1c-v6`) y agregue la versión que sale a `VERSIONES_ANT`, con el número de reactivos de las actividades que cambiaron (`largos`) y su regla de puntaje (`credito`). Cambie también `LS_KEY`: así un avance guardado con la versión anterior no se carga.
 - **Panel docente.** Se abre con la clave docente desde «Acceso docente» o con `?profesor=1`. Muestra el estado de Forms, la configuración actual, el intento de ejemplo, el verificador, los intentos del dispositivo, los códigos de intento extra, el generador de claves y la revisión de respuestas.
 
