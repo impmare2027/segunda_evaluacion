@@ -1,6 +1,6 @@
 # Instructivos · Segunda evaluación de la Unidad 1 (Estadística y Probabilidad I)
 
-Dec 1, 2026 · @Mike Rivers · actualizado el 4 de diciembre de 2026 (versión u1c-v5)
+Dec 1, 2026 · @Mike Rivers · actualizado el 5 de diciembre de 2026 (versión u1c-v5)
 
 > **Cambios de esta versión (u1c-v5).**
 >
@@ -10,6 +10,11 @@ Dec 1, 2026 · @Mike Rivers · actualizado el 4 de diciembre de 2026 (versión u
 > - **Más datos para detectar trampa.** El Detalle trae la duración, el número de intento, la semilla y los minutos de cada bloque. El panel docente tiene el apartado «7. Revisar respuestas», que marca los casos que conviene revisar.
 > - **Captura en tabletas reparada.** En iPad la pantalla completa impedía que apareciera el teclado al tocar las casillas de la tabla. Ya no se usa pantalla completa en iPad ni iPhone, y en ningún equipo se pide al tocar una casilla. También hay un teclado numérico en pantalla (botón ⌨) como respaldo.
 >
+> - **Ningún alumno tiene el mismo examen.** Además de los datos, cambian en cada intento:
+>   - el orden de los 5 bloques (dentro de cada bloque las actividades siguen en orden);
+>   - el orden de las preguntas, de las tarjetas y de las opciones.
+>
+>   Las respuestas correctas se reparten por igual entre los incisos A–E de cada examen y nunca caen tres veces seguidas en el mismo inciso. El nombre y la cuenta del alumno aparecen como marca de agua tenue en todas las pantallas, y el texto de las preguntas no se puede copiar.
 > - **Resultados cerrados en las medidas agrupadas.** La media, la mediana y la moda con datos agrupados siempre salen exactas, con 2 decimales como máximo (nada como 46.666…). Si el alumno escribe el resultado de un error típico, el examen le explica ese error: por ejemplo, dividir Δ₁ entre Δ₂ en lugar de entre Δ₁ + Δ₂.
 >
 > Se mantiene lo anterior: valor completo al primer intento y la mitad al segundo; sin penalización por salir de la pantalla. El verificador reconoce los Detalles de todas las versiones (u1c-v1 a u1c-v5).
@@ -20,7 +25,7 @@ La evaluación se resuelve en el navegador de tu teléfono, tableta o computador
 
 1. **Abre la actividad** con la liga que te compartió tu profesor, en Chrome, Edge o Safari. No la abras como archivo descargado: si ves un aviso rojo que dice que la página no se está ejecutando, vuelve a abrir la liga web.
 2. **Regístrate.** Escribe tu nombre completo y tu número de cuenta (exactamente 9 dígitos, sin guiones). Elige tu grupo en la lista (501 a 520 o 701 a 720). Escribe la clave de acceso que te dio tu profesor; el botón del ojito 👁 la muestra u oculta. Presiona **Comenzar actividad**. En computadora y Android la evaluación se abre en pantalla completa; en iPad y iPhone se queda normal.
-3. **Resuelve las 15 actividades en orden.** Son cinco bloques: 1 Nociones y muestreo, 2 Tendencia central, 3 Datos agrupados y sesgo, 4 Posición y diagrama de caja, 5 Dispersión. La barra superior muestra tu avance; el ancho de cada tramo indica cuánto vale.
+3. **Resuelve las 15 actividades en el orden en que aparecen.** Son cinco bloques: 1 Nociones y muestreo, 2 Tendencia central, 3 Datos agrupados y sesgo, 4 Posición y diagrama de caja, 5 Dispersión. **Cada alumno recorre los bloques en un orden distinto**, así que tu compañero puede ir en otro tema. La barra superior muestra tu avance; el ancho de cada tramo indica cuánto vale.
 4. **Mapas conceptuales (2) y clasificaciones (3).** Mantén presionada la tarjeta del banco inferior y arrástrala a su casilla. También puedes tocar la tarjeta y después tocar la casilla. Con las flechas ‹ › cambias de tarjeta. **En cada mapa hay una tarjeta que no corresponde a ningún elemento:** llévala a la casilla «No corresponde a ningún elemento».
 5. **Preguntas de opción múltiple (6 actividades).** Aparece una pregunta a la vez, con 5 opciones. Elige una y lee la retroalimentación; debes llegar a la respuesta correcta para avanzar. El botón **Pista** no descuenta puntos.
 6. **Tabla para completar.** Escribe en las cuatro casillas azules una marca de clase, una frecuencia acumulada, un producto x·f y la suma Σx·f, y presiona **Revisar mis respuestas**. La tecla Enter pasa a la siguiente casilla vacía.
@@ -34,7 +39,7 @@ Cinco reglas que conviene saber antes de empezar:
 
 - **Cuántos puntos da cada intento.** Si aciertas un reactivo al **primer intento**, obtienes su valor completo; al **segundo intento**, la mitad; del **tercer intento** en adelante, 0 puntos (pero debes resolverlo para avanzar). El valor de cada reactivo aparece siempre en pantalla, y después de un error la etiqueta indica cuánto vale ahora.
 - **Soltar una tarjeta fuera de las casillas no cuenta como error.** Solo cuenta soltarla en una casilla equivocada.
-- **Los datos cambian en cada intento.** Tus números no son los de tus compañeros: copiar sus respuestas no sirve.
+- **Tu examen es único.** Tus números, el orden de los bloques, de las preguntas y de las opciones no son los de tus compañeros: copiar su letra o su resultado no sirve. Tu nombre aparece de fondo en todas las pantallas y el texto de las preguntas no se puede copiar.
 - **Si en tu tableta no aparece el teclado al tocar una casilla,** usa el botón **⌨** (teclado en pantalla); también se abre solo si la casilla no responde. Escribe con él y toca **Listo** para cerrarlo.
 - **Tienes 2 intentos por número de cuenta.** Tu avance se guarda en el dispositivo: si la página se cierra, vuelve a abrir la liga y elige **Continuar donde me quedé** (verás las mismas preguntas y no pierdes nada). No uses **Reiniciar actividad** salvo que tu profesor lo indique. Si ya usaste tus 2 intentos y tu profesor te autoriza otro, te dará un **código de 6 caracteres** para escribirlo en el registro. Si tu equipo se bloquea o se apaga la pantalla, no pasa nada: al volver, sigue donde ibas; no hay advertencias ni descuentos por salir de la pantalla.
 
@@ -42,13 +47,13 @@ Cinco reglas que conviene saber antes de empezar:
 
 La calificación va de 0 a 10. El peso mayor está en el cálculo y la interpretación: el caso integrador del diagrama de caja vale 1.4 puntos y los casos de tendencia central 1.2; los dos mapas juntos valen 0.4, como diagnóstico.
 
-| Orden | Actividad | Tipo | Reactivos | Valor por reactivo | Valor total |
+| N.º | Actividad | Tipo | Reactivos | Valor por reactivo | Valor total |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Mapa 1 · Elementos de un estudio estadístico | Mapa | 6 | ≈0.03 | 0.2 |
+| 1 | Mapa conceptual · Elementos de un estudio estadístico | Mapa | 6 | ≈0.03 | 0.2 |
 | 2 | ¿En qué nivel de medición están los datos? | Clasificación | 6 | 0.1 | 0.6 |
 | 3 | Casos: recolección y muestreo | Opción múltiple | 3 | ≈0.23 | 0.7 |
 |  | **Bloque 1 · Nociones y muestreo** |  | **15** |  | **1.5** |
-| 4 | Mapa 2 · Medidas de tendencia central | Mapa | 7 | ≈0.03 | 0.2 |
+| 4 | Mapa conceptual · Medidas de tendencia central | Mapa | 7 | ≈0.03 | 0.2 |
 | 5 | ¿Qué medida de tendencia central conviene? | Clasificación | 6 | 0.1 | 0.6 |
 | 6 | Casos: media, mediana y moda | Opción múltiple | 4 | 0.3 | 1.2 |
 |  | **Bloque 2 · Tendencia central** |  | **17** |  | **2.0** |
@@ -85,7 +90,12 @@ Los contenidos de las seis actividades de opción múltiple vienen del banco de 
   - **Clasificaciones:** 6 de 12 variables en los niveles de medición (al menos una por nivel), 6 de 12 situaciones en «¿Qué medida conviene?» (dos por medida) y 4 de 8 situaciones en «¿Población o muestra?» (dos por categoría).
 
   Dos alumnos ven números y tarjetas distintos, pero cada actividad evalúa lo mismo en la misma posición, así que el Detalle sigue siendo comparable.
-- **Orden aleatorio.** En cada intento cambian el orden de las tarjetas, el de las preguntas y el de las opciones. El orden de las 15 actividades es fijo.
+- **Orden aleatorio.** En cada intento cambia el orden de:
+  - **los 5 bloques**: cada alumno los recorre en un orden distinto; dentro de cada bloque las actividades van en orden, para que la tabla agrupada vaya antes de sus cálculos;
+  - **las preguntas** de cada actividad;
+  - **las tarjetas**;
+  - **las opciones**.
+- **Respuestas repartidas entre los incisos.** En cada examen las respuestas correctas de las 19 preguntas de opción múltiple se reparten por igual entre A, B, C, D y E (3 o 4 de cada una) y nunca caen tres veces seguidas en el mismo inciso dentro de una actividad. Así no hay patrones como «casi todas son C», y cada alumno tiene su propia secuencia de incisos.
 - **Excepción en el caso integrador.** Sus tres preguntas siguen el orden del análisis (Q₁ y Q₃; RIC y cercas; atípicos y diagrama), porque cada una usa el resultado de la anterior. Sus opciones sí se barajan.
 - **Valor visible.** Cada pantalla muestra cuánto vale la actividad y cada reactivo, y la pantalla de registro incluye la tabla completa.
 - **Convenciones.** Resultados con 2 decimales y punto decimal (se acepta coma). Cuantiles sin agrupar con ℓ = p(n + 1) e interpolación; agrupados con lugar p·n; mediana agrupada con n/2; moda agrupada con Δ₁/(Δ₁ + Δ₂); población entre N (σ², σ) y muestra entre n − 1 (s², s).
@@ -175,7 +185,7 @@ Cada respuesta llega a Forms con la calificación, un resumen por bloque y un de
 **Detalle.** Es una cadena compacta como esta:
 
 ```
-u1c-v5;324123456;8.8;A1=111112;A2=121111;A3=111;B1=1111111;B2=111111;B3=1131;C1=1211;C2=1121;C3=111;D1=221;D2=11;D3=121;E1=1111;E2=11R1;E3=121;MIN=52;INT=1/2;SEM=k3x9q2;T=9/12/11/10/10;#99577EFC
+u1c-v5;324123456;8.8;A1=111112;A2=121111;A3=111;B1=1111111;B2=111111;B3=1131;C1=1211;C2=1121;C3=111;D1=221;D2=11;D3=121;E1=1111;E2=11R1;E3=121;MIN=52;INT=1/2;SEM=k3x9q2;T=9/12/11/10/10;ORD=31524;#358DA1A6
 ```
 
 Se lee así:
@@ -189,7 +199,8 @@ Se lee así:
 - **MIN:** duración total en minutos, desde el registro hasta la pantalla final. Si el alumno cerró la página y continuó después, el tiempo cuenta desde el inicio original.
 - **INT:** intento n de m (m = intentos permitidos para esa cuenta en ese dispositivo).
 - **SEM:** la semilla del intento, en base 36. Identifica los datos que le tocaron a ese alumno.
-- **T:** minutos que tardó en cada uno de los 5 bloques.
+- **T:** minutos que tardó en cada bloque, siempre en el orden 1 a 5 aunque los haya resuelto en otro orden.
+- **ORD:** orden en que recorrió los bloques; en el ejemplo, 31524 significa bloque 3, luego 1, 5, 2 y 4.
 - **Código de verificación**, al final. Cubre todo lo anterior: si se cambia cualquier carácter, el código deja de coincidir.
 
 En el ejemplo, D3=121 indica que la segunda pregunta del caso integrador (RIC y cercas) se acertó al segundo intento y obtuvo la mitad de su valor. B3=1131 indica que la tercera pregunta de tendencia central necesitó tres intentos y no sumó. E2=11R1 indica que en el tercer paso de la varianza se mostró la respuesta. A1=111112 indica que la tarjeta distractora del mapa 1 se colocó bien en el segundo intento.
@@ -198,7 +209,7 @@ Los Detalles de versiones anteriores empiezan con u1c-v1 (80 reactivos), u1c-v2 
 
 | Clave | Actividad | Orden de los dígitos |
 | --- | --- | --- |
-| A1 · B1 | Mapas 1 y 2 | Definiciones en el orden del archivo; la última es la tarjeta distractora |
+| A1 · B1 | Mapas conceptuales (elementos del estudio; tendencia central) | Definiciones en el orden del archivo; la última es la tarjeta distractora |
 | A2 · B2 · E1 | Clasificaciones | Tarjetas que le tocaron a ese alumno, en el orden del banco (el CSV dice cuáles fueron) |
 | A3 | Casos de muestreo | Técnica y censo · sesgo · tabla de números aleatorios |
 | B3 | Casos de tendencia central | Mediana sin ordenar · mediana resistente · dato faltante (media) · transformación lineal |
@@ -225,6 +236,31 @@ El código disuade las ediciones casuales, pero no es infalible: el archivo es p
 
 **Respaldo en CSV.** El archivo `resultado_CUENTA.csv` abre en Excel con acentos correctos y tiene tres partes: el renglón de resumen (con duración, minutos por bloque e «intento n de m»), la ponderación por actividad y los 62 reactivos. En cada reactivo trae el nombre del generador (por ejemplo, \[B2-05\]) o el texto de la tarjeta que le tocó, la respuesta correcta con los datos que vio ese alumno, sus respuestas en orden y los puntos obtenidos. Es la única vía que muestra qué opción equivocada eligió cada alumno.
 
+## Medidas contra la copia
+
+**Lo que hace el examen por sí solo:**
+
+| Medida | Qué evita |
+| --- | --- |
+| Datos nuevos en cada intento (tabla, tiempos de espera, horas de sueño, casos de opción múltiple) | Que se pasen resultados: el 44 de un alumno no es la respuesta de otro. |
+| Bloques en orden distinto para cada alumno | Que el vecino de banca vaya en la misma pregunta al mismo tiempo. |
+| Preguntas, tarjetas y opciones barajadas; respuestas correctas repartidas entre A–E | Que se pasen «la tercera es la C». Con 5 incisos, dos alumnos coinciden en promedio en 1 de cada 5 preguntas solo por azar, pero como sus datos son distintos, la opción con la misma letra dice otra cosa. |
+| Tarjetas de las clasificaciones tomadas de bancos más grandes, con una distractora en cada mapa | Que memoricen la posición de las tarjetas. |
+| Marca de agua con nombre y cuenta | Que circulen capturas de pantalla: la captura dice de quién salió. |
+| Texto de las preguntas sin poder copiarse | Que lo peguen en un buscador o en una IA (no impide escribirlo a mano ni tomar foto). |
+| Detalle con duración, minutos por bloque, intento y semilla; apartado 7 | Detectar después los casos raros (ver la sección siguiente). |
+
+En una simulación de 40 alumnos, los 40 tuvieron una secuencia de incisos distinta y hubo 37 órdenes de bloques diferentes (hay 120 posibles).
+
+**Lo que conviene hacer en la aplicación** (ninguna página web puede hacerlo por usted):
+
+- **Aplicarla en el salón o en el laboratorio, con supervisión.** Es lo único que evita un segundo celular, un compañero que ayuda o una IA en otra aplicación.
+- **Dar la clave de acceso al inicio de la sesión y cambiarla al terminar** (apartado 6 del panel), para que nadie la resuelva fuera del horario o la pase a otro grupo.
+- **Dar a cada grupo su propia sesión y su propia clave** si aplica en varios grupos el mismo día.
+- **Fijar una hora límite para enviar el formulario** y no aceptar envíos fuera de ella; en Forms se puede cerrar el formulario a una fecha y hora.
+- **Pedir a 2 o 3 alumnos que expliquen en voz alta** cómo resolvieron un reactivo, sobre todo a los que marque el apartado 7. Con la semilla (SEM) y el CSV usted sabe exactamente qué datos tuvieron.
+- **Calificar con el intento 1**, o promediar los intentos, si nota que los segundos intentos suben mucho.
+
 ## Cómo revisar si hubo trampa
 
 Con los datos nuevos en cada intento ya no sirve pasarse las respuestas, pero una página web no puede detectar a un compañero al lado, un segundo celular o una consulta en otra aplicación. Para decidir a quién revisar primero, use el apartado **7. Revisar respuestas** del panel docente:
@@ -250,6 +286,8 @@ Todo lo configurable está al inicio del bloque «CONFIGURACIÓN DEL PROFESOR» 
 
 - **Intentos.** `MAX_INTENTOS = 2` intentos por cuenta en cada dispositivo; más, solo con código del profesor. Los intentos usados con las versiones anteriores se conservan. Para que todos empiecen desde el intento 1 con esta versión, cambie `LS_INT` (por ejemplo, a `eyp1_u1c_intentos_v5`).
 - **Alerta de duración.** `MIN_MINUTOS = 25` minutos para el apartado 7.
+- **Orden de los bloques.** `BLOQUES_AL_AZAR = true` hace que cada intento recorra los bloques en un orden distinto; con `false` todos van de 1 a 5.
+- **Marca de agua.** `MARCA_DE_AGUA = true` muestra el nombre y la cuenta del alumno tenues en todas las pantallas; con `false` se quita.
 - **Puntaje por intento.** `PUNTAJE_INTENTOS = [1, 0.5]` da el valor completo al primer intento y la mitad al segundo. Por ejemplo, `[1, 0.6, 0.3]` daría 60 % al segundo y 30 % al tercero (en los cálculos solo hay dos oportunidades). Si lo cambia después de aplicar el examen, cambie también `EXAMEN` y agregue la versión anterior a `VERSIONES_ANT`, con su regla en `credito`.
 - **Cambiar la ponderación.** Edite los números de `VALORES`, uno por actividad (a1 a e3). Si la suma deja de ser 10, la calificación se reescala sola a 0-10 y la pantalla muestra los valores ya reescalados.
 - **Cambiar una clave.** Abra el panel docente, escriba la clave nueva en «6. Cambiar una clave» y copie el código de 16 caracteres. Péguelo entre las comillas de `CLAVE_ACCESO_COD` (alumnos) o `CLAVE_DOCENTE_COD` (profesor) y vuelva a subir `index.html`. Con `CLAVE_ACCESO_COD = ''` el registro no pide clave.
@@ -269,6 +307,8 @@ Límites que conviene conocer:
 - **Navegadores probados.** La versión u1c-v5 se probó en Chromium en celular (360 × 640), tableta vertical y horizontal (768 × 1024) y escritorio, sin desbordes ni errores. Las pruebas fueron:
   - 500 semillas: cada tabla agrupada, cada caso del diagrama de caja, cada varianza y cada selección de tarjetas cumplió sus condiciones, con 5 opciones distintas en cada pregunta.
   - Dos intentos de la misma cuenta ven datos y tarjetas distintos.
+  - Un grupo simulado de 40 alumnos: 40 secuencias de incisos distintas, de 3 a 4 respuestas correctas por inciso en cada examen, nunca tres seguidas en el mismo inciso, y 37 órdenes de bloques distintos.
+  - El flujo completo sigue el orden de bloques de cada alumno. La marca de agua aparece y el texto de las preguntas no se puede copiar, pero las casillas de respuesta sí funcionan.
   - Flujo completo de 62 reactivos con errores de varios tipos, incluidas la tarjeta distractora y el paso que sobra. La calificación coincidió con un cálculo independiente.
   - «Continuar donde me quedé» reproduce las mismas preguntas.
   - El tercer intento solo se abre con el código correcto.

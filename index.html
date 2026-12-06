@@ -483,6 +483,14 @@
   .tec-grid button{ height:48px; border-radius:10px; border:1.5px solid var(--edge); background:#F4F6F4; font-family:var(--mono); font-size:20px; color:var(--ink); cursor:pointer; touch-action:manipulation; -webkit-user-select:none; user-select:none; }
   .tec-grid button[data-k="0"]{ grid-column:span 2; }
   .tec-grid button.tec-listo{ grid-column:span 2; background:var(--ink); color:#fff; font-family:var(--sans); font-size:16px; font-weight:600; }
+  /* Marca de agua con el nombre y la cuenta del alumno (una captura compartida dice de quién salió) */
+  #marca{ position:fixed; inset:0; z-index:35; pointer-events:none; opacity:.075; background-repeat:repeat; display:none; }
+  body.en-actividad #marca.on{ display:block; }
+  /* El texto de las preguntas no se puede seleccionar ni copiar durante la evaluación (las casillas sí) */
+  body.en-actividad .q-prompt, body.en-actividad .op-text, body.en-actividad .contexto, body.en-actividad .pagina h2,
+  body.en-actividad .datos-grid, body.en-actividad .formula, body.en-actividad .hint-text, body.en-actividad .q-feedback,
+  body.en-actividad .z-label, body.en-actividad .z-content, body.en-actividad .bin-item, body.en-actividad .slot,
+  body.en-actividad .tw, body.en-actividad .repaso{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
   table.pond td.alertas{ white-space:normal; text-align:left; color:#8E332C; font-family:var(--sans); min-width:180px; }
   /* ===== Segunda evaluación: componentes nuevos ===== */
   #sinJS{ background:#FDEDEA; color:#8E332C; border-bottom:2px solid #C1443D; padding:14px 16px; font-family:var(--sans); font-size:15px; line-height:1.45; text-align:center; }
@@ -577,7 +585,7 @@
       <details class="card info" id="infoBox" open>
         <summary>¿Cómo funciona y cuánto vale cada parte?</summary>
         <ol>
-          <li>Son <b>15 actividades en orden</b>, en cinco bloques: 1 (nociones y muestreo), 2 (tendencia central), 3 (datos agrupados), 4 (posición) y 5 (dispersión). Calcula alrededor de 60 minutos.</li>
+          <li>Son <b>15 actividades</b> en cinco bloques: 1 (nociones y muestreo), 2 (tendencia central), 3 (datos agrupados), 4 (posición) y 5 (dispersión). <b>Los bloques aparecen en un orden distinto para cada alumno</b>; dentro de cada bloque las actividades van en orden. Calcula alrededor de 60 minutos.</li>
           <li><b>Mapas y clasificaciones:</b> mantén presionada una tarjeta del banco inferior y arrástrala a su casilla. También puedes <b>tocar la tarjeta y luego tocar la casilla</b>. En cada mapa hay una tarjeta que no corresponde a ningún elemento: llévala a la casilla «No corresponde».</li>
           <li><b>Preguntas:</b> elige una opción y lee la retroalimentación. Debes llegar a la respuesta correcta para avanzar. Los datos de <b>todas las actividades cambian en cada intento</b>.</li>
           <li><b>Cálculos:</b> escribe el número y presiona <b>Comprobar</b> o <b>Revisar</b>. Usa punto o coma decimal y escribe los resultados con <b>2 decimales</b>. Después de dos intentos fallidos se muestra el valor correcto para que puedas seguir. Si en tu tableta no aparece el teclado, usa el botón <b>⌨</b> (teclado en pantalla).</li>
@@ -627,6 +635,7 @@
   </section>
 </main>
 <div id="toast" class="hidden" role="status"></div>
+<div id="marca" aria-hidden="true"></div>
 
 <footer>Material auxiliar para Estadística y Probabilidad I · CCH Oriente, UNAM · página autocontenida (HTML + CSS + JavaScript nativo; funciona sin internet, salvo el envío a Forms) · <a href="https://github.com/impmare2027/segunda_evaluacion" target="_blank" rel="noopener">Código en GitHub</a></footer>
 
@@ -1287,6 +1296,8 @@ const CLAVE_ACCESO_COD = 'F2D772B600E3593F';    // código de la clave que escri
 const CLAVE_DOCENTE_COD = 'E4F81C23558D4AC6';   // código de la clave del profesor (panel docente)
 const MAX_INTENTOS = 2;           // intentos por número de cuenta en cada dispositivo (más, solo con código del profesor)
 const MIN_MINUTOS = 25;           // «Revisar respuestas» marca las evaluaciones resueltas en menos minutos
+const BLOQUES_AL_AZAR = true;     // true: cada intento recorre los 5 bloques en un orden distinto; false: siempre 1 → 5
+const MARCA_DE_AGUA = true;       // true: el nombre y la cuenta del alumno aparecen tenues en todas las pantallas
 /* PUNTAJE_INTENTOS: parte del valor de un reactivo según el intento en que se acierta.
    [1, 0.5] = valor completo al primer intento, la mitad al segundo y 0 del tercero en adelante.
    Si lo cambia después de aplicar el examen, cambie también EXAMEN: el verificador recalcula con estos valores. */
@@ -1509,7 +1520,7 @@ function itemsVarianza(D){
 ============================================================ */
 const ACTS = [
   /* ===================== BLOQUE 1 · NOCIONES Y MUESTREO ===================== */
-  { id:'a1', bloque:'1', tipo:'mapa', icono:'🧠', corto:'Mapa estudio', titulo:'Mapa 1 de 2 · Elementos de un estudio estadístico',
+  { id:'a1', bloque:'1', tipo:'mapa', icono:'🧠', corto:'Mapa estudio', titulo:'Mapa conceptual · Elementos de un estudio estadístico',
     contexto:'Une cada <b>definición</b> con el elemento del estudio estadístico al que corresponde. Una de las definiciones no corresponde a ningún elemento: llévala a la casilla «No corresponde».',
     banco:'Definiciones', raiz:'Estudio estadístico',
     ramas:[{ key:'pob', hijos:['mue'] }, { key:'uni', hijos:['var', 'dato'] }],
@@ -1546,7 +1557,7 @@ const ACTS = [
     gen:['B1-05', 'B1-06', 'B1-07'] },
 
   /* ===================== BLOQUE 2 · TENDENCIA CENTRAL ===================== */
-  { id:'b1', bloque:'2', tipo:'mapa', icono:'🧠', corto:'Mapa centro', titulo:'Mapa 2 de 2 · Medidas de tendencia central',
+  { id:'b1', bloque:'2', tipo:'mapa', icono:'🧠', corto:'Mapa centro', titulo:'Mapa conceptual · Medidas de tendencia central',
     contexto:'Une cada <b>definición</b> con su medida y cada <b>propiedad</b> con la medida que la cumple. Una de las tarjetas no corresponde a ninguna medida de tendencia central: llévala a la casilla «No corresponde».',
     banco:'Tarjetas', raiz:'Medidas de tendencia central',
     ramas:[{ key:'media', hijos:['media_p'] }, { key:'med', hijos:['med_p'] }, { key:'moda', hijos:['moda_p'] }],
@@ -2108,6 +2119,28 @@ function prepararCampo(inp){
 }
 
 /* ============================================================
+   MARCA DE AGUA Y BLOQUEO DE COPIAR
+============================================================ */
+function ponerMarca(){
+  const m = $('#marca'); if (!m) return;
+  if (!MARCA_DE_AGUA || !S){ m.classList.remove('on'); return; }
+  const txt = `${S.alumno.nombre} · ${S.alumno.cuenta}`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="170"><text x="170" y="95" text-anchor="middle" transform="rotate(-24 170 85)" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#16233A">${txt}</text></svg>`;
+  m.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+  m.classList.add('on');
+}
+/* Durante la evaluación no se copia el texto de las preguntas (para pegarlo en un buscador o en una IA);
+   las casillas de respuesta sí permiten pegar y copiar. */
+document.addEventListener('copy', e => {
+  if (!S || S.fin || !ACTS.some(a => a.id === paginaActual) || esCampo(e.target)) return;
+  e.preventDefault();
+  avisoBreve('El texto de la evaluación no se puede copiar.');
+});
+document.addEventListener('contextmenu', e => {
+  if (S && !S.fin && ACTS.some(a => a.id === paginaActual) && !esCampo(e.target)) e.preventDefault();
+});
+
+/* ============================================================
    UTILIDADES
 ============================================================ */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -2152,6 +2185,12 @@ const valorItem = a => valorAct(a) / a.items.length;
 ============================================================ */
 const LS_KEY = 'eyp1_u1c_eval_v5', LS_INT = 'eyp1_u1c_intentos';   // los intentos usados se conservan entre versiones
 let S = null;          // estado del intento en curso
+let RUTA = ACTS.slice(); // actividades en el orden en que las recorre este alumno (los bloques pueden ir en otro orden)
+function armarRuta(){
+  const ord = S && Array.isArray(S.bloques) && S.bloques.length === Object.keys(BLOQUES).length ? S.bloques : Object.keys(BLOQUES);
+  RUTA = ord.flatMap(k => ACTS.filter(a => a.bloque === k));
+  const nav = $('#steps'); if (nav) nav.innerHTML = '';   // la barra de avance se vuelve a dibujar en ese orden
+}
 const CTX = {};        // controladores de cada actividad
 
 function ordenDe(a){
@@ -2161,15 +2200,41 @@ function ordenDe(a){
   const pasos = [...new Set(a.items.map(q => q.paso || 0))].sort((x, y) => x - y);
   return pasos.flatMap(p => shuffle(idx.filter(i => (a.items[i].paso || 0) === p)));
 }
+/* Orden de las opciones de cada pregunta en este intento.
+   Las respuestas correctas se reparten por igual entre los incisos A–E en todo el examen
+   (no puede tocarle a un alumno «casi todas C») y, dentro de una actividad, nunca caen tres
+   veces seguidas en el mismo inciso. Cada alumno recibe una clave de incisos distinta. */
+function barajarOpciones(orden){
+  const preg = [];
+  ACTS.forEach(a => a.items.forEach((q, i) => { if (tieneOps(a, q)) preg.push({ a, i, q }); }));
+  const k = 5;
+  for (let t = 0; t < 200; t++){
+    const metas = shuffle(Array.from({ length:preg.length }, (_, j) => j % k));   // incisos correctos balanceados
+    const ops = {};
+    let ok = true;
+    preg.forEach((p, j) => {
+      const n = p.q.opciones.length, meta = metas[j] % n;
+      const otras = shuffle(p.q.opciones.map((_, x) => x).filter(x => x !== p.q.correcta));
+      const perm = []; let o = 0;
+      for (let x = 0; x < n; x++) perm.push(x === meta ? p.q.correcta : otras[o++]);
+      (ops[p.a.id] = ops[p.a.id] || p.a.items.map(() => null))[p.i] = perm;
+    });
+    /* sin tres respuestas seguidas en el mismo inciso, en el orden en que el alumno ve las preguntas */
+    ACTS.forEach(a => { if (!ops[a.id]) return; let prev = -1, rep_ = 0;
+      (orden[a.id] || a.items.map((_, i) => i)).forEach(i => { const q = a.items[i], perm = ops[a.id][i]; if (!perm) return; const pos = perm.indexOf(q.correcta); rep_ = pos === prev ? rep_ + 1 : 1; prev = pos; if (rep_ >= 3) ok = false; }); });
+    if (ok || t === 199) return ops;
+  }
+}
 function nuevoEstado(alumno){
   const seed = semilla();
   materializar(seed);   /* datos nuevos para este intento */
-  const s = { v:5, seed, alumno, inicio:Date.now(), fin:null, intento:1, pagina:ACTS[0].id, orden:{}, ops:{}, log:{}, tAct:{} };
+  const s = { v:5, seed, alumno, inicio:Date.now(), fin:null, intento:1, pagina:null, orden:{}, ops:{}, log:{}, tAct:{} };
   ACTS.forEach(a => {
     s.orden[a.id] = ordenDe(a);
     s.log[a.id] = a.items.map(() => ({ r:[], ok:false }));
-    if (a.items.some(q => tieneOps(a, q))) s.ops[a.id] = a.items.map(q => tieneOps(a, q) ? shuffle(q.opciones.map((_, i) => i)) : null);
   });
+  s.ops = barajarOpciones(s.orden);
+  s.bloques = BLOQUES_AL_AZAR ? shuffle(Object.keys(BLOQUES)) : Object.keys(BLOQUES);
   return s;
 }
 /* Momento en que se termina cada actividad (para los minutos por bloque del Detalle) */
@@ -2191,6 +2256,7 @@ function cargar(){
     const ok = ACTS.every(a => Array.isArray(s.log[a.id]) && s.log[a.id].length === a.items.length &&
       Array.isArray(s.orden[a.id]) && s.orden[a.id].length === a.items.length &&
       (!a.items.some(q => tieneOps(a, q)) || (s.ops[a.id] && s.ops[a.id].length === a.items.length)));
+    if (ok && !Array.isArray(s.bloques)) s.bloques = Object.keys(BLOQUES);
     return ok ? s : null;
   } catch (e) { return null; }
 }
@@ -2238,34 +2304,36 @@ const maxIntentos = () => S.demo ? MAX_INTENTOS : permitidos(S.alumno.cuenta);
 const intentoTxt = () => `${S.intento} de ${maxIntentos()}`;
 /* Minutos de cada bloque: desde que terminó el bloque anterior (o desde el inicio) hasta que terminó el bloque */
 function minutosPorBloque(){
-  let prev = S.inicio; const tA = S.tAct || {};
-  return Object.keys(BLOQUES).map(k => {
+  /* se mide en el orden en que el alumno recorrió los bloques y se reporta en el orden 1 a 5 */
+  let prev = S.inicio; const tA = S.tAct || {}, res = {};
+  (Array.isArray(S.bloques) ? S.bloques : Object.keys(BLOQUES)).forEach(k => {
     const ts = ACTS.filter(a => a.bloque === k).map(a => tA[a.id]);
-    if (ts.some(x => !x)) return '?';
-    const fin = Math.max(...ts), m = Math.max(0, Math.round((fin - prev) / 60000)); prev = fin; return m;
+    if (ts.some(x => !x)){ res[k] = '?'; return; }
+    const fin = Math.max(...ts); res[k] = Math.max(0, Math.round((fin - prev) / 60000)); prev = fin;
   });
+  return Object.keys(BLOQUES).map(k => res[k]);
 }
 
 /* ============================================================
    ENCABEZADO, AVANCE Y NAVEGACIÓN
 ============================================================ */
 let paginaActual = 'registro';
-const desbloqueada = i => !!S && ACTS.slice(0, i).every(a => est(a).completa);
+const desbloqueada = i => !!S && RUTA.slice(0, i).every(a => est(a).completa);
 const todoCompleto = () => !!S && ACTS.every(a => est(a).completa);
 
 function pintarEncabezado(){
   const nav = $('#steps');
   if (!nav.children.length){
-    ACTS.forEach((a, i) => {
-      const b = el('button', 'step' + (i > 0 && a.bloque !== ACTS[i - 1].bloque ? ' b2-ini' : ''));
+    RUTA.forEach((a, i) => {
+      const b = el('button', 'step' + (i > 0 && a.bloque !== RUTA[i - 1].bloque ? ' b2-ini' : ''));
       b.type = 'button';
       b.style.flex = Math.max(valorAct(a), 0.3).toFixed(3) + ' 1 0px';
       b.addEventListener('click', () => { if (desbloqueada(i)) mostrar(a.id); });
       nav.appendChild(b);
     });
-    $('#stepsLegend').innerHTML = Object.entries(BLOQUES).map(([k, b]) => `<span style="flex:${ACTS.filter(a => a.bloque === k).reduce((s, a) => s + Math.max(valorAct(a), 0.3), 0).toFixed(2)} 1 0px">${b.corto}</span>`).join('');
+    $('#stepsLegend').innerHTML = [...new Set(RUTA.map(a => a.bloque))].map(k => [k, BLOQUES[k]]).map(([k, b]) => `<span style="flex:${ACTS.filter(a => a.bloque === k).reduce((s, a) => s + Math.max(valorAct(a), 0.3), 0).toFixed(2)} 1 0px">${b.corto}</span>`).join('');
   }
-  ACTS.forEach((a, i) => {
+  RUTA.forEach((a, i) => {
     const b = nav.children[i];
     const abierta = desbloqueada(i), hecha = !!S && est(a).completa;
     b.disabled = !abierta;
@@ -2293,14 +2361,14 @@ function mostrar(id){
   window.scrollTo(0, 0);
 }
 function siguiente(a){
-  const i = ACTS.indexOf(a);
-  if (i < ACTS.length - 1) mostrar(ACTS[i + 1].id);
+  const i = RUTA.indexOf(a);
+  if (i < RUTA.length - 1) mostrar(RUTA[i + 1].id);
   else { mostrarCierre(); mostrar('cierre'); }
 }
 function textoContinuar(a){
-  const i = ACTS.indexOf(a);
-  if (i === ACTS.length - 1) return 'Ver mis resultados →';
-  const sig = ACTS[i + 1];
+  const i = RUTA.indexOf(a);
+  if (i === RUTA.length - 1) return 'Ver mis resultados →';
+  const sig = RUTA[i + 1];
   return sig.bloque !== a.bloque ? `Continuar al ${BLOQUES[sig.bloque].nombre} →` : `Continuar: ${sig.corto} →`;
 }
 
@@ -2686,14 +2754,15 @@ function codigo(str){
   h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995) >>> 0; h ^= h >>> 15;
   return (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
 }
-/* Detalle compacto: u1c-v5;cuenta;calificación;A1=111111;…;E3=111;MIN=48;INT=1/2;SEM=k3x9q;T=9/12/11/8/8;#CÓDIGO
-   MIN = duración total en minutos · INT = intento n de m · SEM = semilla en base 36 · T = minutos por bloque.
+/* Detalle compacto: u1c-v5;cuenta;calificación;A1=111111;…;E3=111;MIN=48;INT=1/2;SEM=k3x9q;T=9/12/11/8/8;ORD=31524;#CÓDIGO
+   MIN = duración total en minutos · INT = intento n de m · SEM = semilla en base 36 · T = minutos por bloque (bloques 1 a 5)
+   ORD = orden en que el alumno recorrió los bloques.
    Cada dígito es el número de intentos que necesitó un reactivo (1 = primer intento, 2 = segundo; R = se mostró la respuesta),
    en el orden en que los reactivos están escritos en este archivo (no en el orden aleatorio que vio el alumno). */
 function cadenaDetalle(){
   const cuerpo = [S.demo ? EXAMEN + '-DEMO' : EXAMEN, S.alumno.cuenta, totales().cal.toFixed(1)]
     .concat(ACTS.map(a => a.id.toUpperCase() + '=' + S.log[a.id].map(x => x.rev ? 'R' : Math.min(9, x.r.length)).join('')))
-    .concat([`MIN=${duracionMin()}`, `INT=${S.intento}/${maxIntentos()}`, `SEM=${S.seed.toString(36)}`, `T=${minutosPorBloque().join('/')}`]).join(';');
+    .concat([`MIN=${duracionMin()}`, `INT=${S.intento}/${maxIntentos()}`, `SEM=${S.seed.toString(36)}`, `T=${minutosPorBloque().join('/')}`, `ORD=${(S.bloques || Object.keys(BLOQUES)).join('')}`]).join(';');
   return cuerpo + ';#' + codigo(cuerpo);
 }
 function analizarDetalle(linea){
@@ -2894,7 +2963,10 @@ function validarRegistro(){
 }
 function iniciar(estado, pagina){
   S = estado;
+  armarRuta();
+  if (!pagina) pagina = RUTA[0].id;
   materializar(S.seed);   /* reconstruye exactamente los datos de este intento */
+  ponerMarca();
   construir();
   if (pagina === 'cierre') mostrarCierre();
   mostrar(pagina);
@@ -2911,7 +2983,7 @@ $('#startBtn').addEventListener('click', () => {
   const s = nuevoEstado(al);
   s.intento = contarIntento(al.cuenta);
   S = s; guardar();
-  iniciar(s, ACTS[0].id);
+  iniciar(s, null);
 });
 ['inNombre', 'inCuenta', 'inGrupo', 'inClave'].forEach(id => {
   $('#' + id).addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('#startBtn').click(); } });
@@ -2948,7 +3020,7 @@ function ofrecerContinuar(g){
 function estadoDemo(){
   const s = nuevoEstado({ nombre:'ALUMNO DE PRUEBA', cuenta:'000000000', grupo:'DEMO' });
   s.demo = true; s.inicio = Date.now() - 27 * 60000;
-  ACTS.forEach((a, i) => { s.tAct[a.id] = s.inicio + Math.round((i + 1) * 27 * 60000 / ACTS.length); });
+  s.bloques.flatMap(k => ACTS.filter(a => a.bloque === k)).forEach((a, i) => { s.tAct[a.id] = s.inicio + Math.round((i + 1) * 27 * 60000 / ACTS.length); });
   ACTS.forEach(a => a.items.forEach((it, i) => {
     let bien, otra;
     if (tieneOps(a, it)){ bien = it.correcta; otra = (bien + 1) % it.opciones.length; }
